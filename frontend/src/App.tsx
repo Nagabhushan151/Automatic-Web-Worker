@@ -13,6 +13,12 @@ function App() {
     saveChats(chats);
   }, [chats]);
 
+  useEffect(() => {
+    if (!activeChatId && chats.length > 0) {
+      setActiveChatId(chats[0].id);
+    }
+  }, [chats, activeChatId]);
+
   function handleNewChat() {
     const newChat: ChatSession = {
       id: crypto.randomUUID(),
@@ -63,6 +69,7 @@ function App() {
         key={activeChat?.id ?? "no-chat"}
         chat={activeChat}
         onUpdateChat={handleUpdateChat}
+        onNewChat={handleNewChat}
       />
     </div>
   );

@@ -7,9 +7,14 @@ import MessageBubble from "../components/chat/MessageBubble";
 type ChatPageProps = {
   chat: ChatSession | null;
   onUpdateChat: (chat: ChatSession) => void;
+  onNewChat: () => void;
 };
 
-function ChatPage({ chat, onUpdateChat }: ChatPageProps) {
+function ChatPage({
+  chat,
+  onUpdateChat,
+  onNewChat,
+}: ChatPageProps) {
   const [input, setInput] = useState("");
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
@@ -37,19 +42,17 @@ function ChatPage({ chat, onUpdateChat }: ChatPageProps) {
         "This is a temporary UI response. We will connect the local AI model later.",
     };
 
-    const updatedMessages = [
-      ...chat.messages,
-      userMessage,
-      assistantMessage,
-    ];
-
     const updatedChat: ChatSession = {
       ...chat,
       title:
         chat.messages.length === 0
           ? trimmedInput.slice(0, 35)
           : chat.title,
-      messages: updatedMessages,
+      messages: [
+        ...chat.messages,
+        userMessage,
+        assistantMessage,
+      ],
     };
 
     onUpdateChat(updatedChat);
@@ -62,7 +65,15 @@ function ChatPage({ chat, onUpdateChat }: ChatPageProps) {
         <div className="chat-welcome">
           <div className="chat-welcome-icon">✦</div>
           <h1>Welcome to Automatic Worker</h1>
-          <p>Start a new conversation to chat with your local AI.</p>
+          <p>Start a conversation with your local AI assistant.</p>
+
+          <button
+            className="welcome-new-chat-button"
+            type="button"
+            onClick={onNewChat}
+          >
+            ＋ Start new chat
+          </button>
         </div>
       </main>
     );
