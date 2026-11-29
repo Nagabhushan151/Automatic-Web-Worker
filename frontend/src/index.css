@@ -392,3 +392,139 @@ button:disabled {
     max-width: 100%;
   }
 }
+
+
+/* Sidebar conversation list */
+.sidebar-chat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sidebar-chat-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 8px;
+  padding: 2px 6px;
+  transition: background 0.2s ease;
+}
+
+.sidebar-chat-item:hover,
+.sidebar-chat-item.active {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-chat-select {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  border: none;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  padding: 9px 4px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.sidebar-chat-delete {
+  border: none;
+  background: transparent;
+  color: #a1a1aa;
+  font-size: 20px;
+  cursor: pointer;
+  opacity: 0;
+  padding: 2px 6px;
+  border-radius: 5px;
+}
+
+.sidebar-chat-item:hover .sidebar-chat-delete {
+  opacity: 1;
+}
+
+.sidebar-chat-delete:hover {
+  background: rgba(255, 80, 80, 0.15);
+  color: #ff7777;
+}
+
+/* Markdown message formatting */
+.message-bubble p {
+  margin: 0 0 12px;
+}
+
+.message-bubble p:last-child {
+  margin-bottom: 0;
+}
+
+.message-bubble h1,
+.message-bubble h2,
+.message-bubble h3 {
+  margin: 16px 0 8px;
+  line-height: 1.4;
+}
+
+.message-bubble ul,
+.message-bubble ol {
+  padding-left: 24px;
+  margin: 8px 0 12px;
+}
+
+.message-bubble pre {
+  overflow-x: auto;
+  padding: 12px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.25);
+  margin: 12px 0;
+}
+
+.message-bubble code {
+  font-family: Consolas, monospace;
+  font-size: 0.9em;
+}
+
+.message-bubble :not(pre) > code {
+  background: rgba(0, 0, 0, 0.2);
+  padding: 2px 5px;
+  border-radius: 4px;
+}
+
+.message-bubble table {
+  border-collapse: collapse;
+  display: block;
+  overflow-x: auto;
+  margin: 12px 0;
+}
+
+.message-bubble th,
+.message-bubble td {
+  border: 1px solid rgba(150, 150, 150, 0.3);
+  padding: 8px 12px;
+  text-align: left;
+}
+
+.message-bubble blockquote {
+  border-left: 3px solid #777;
+  margin: 12px 0;
+  padding-left: 12px;
+  color: #b8b8b8;
+}
+
+.message-bubble a {
+  color: #8ab4ff;
+  text-decoration: underline;
+}
+
+.user-message-content {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Input textarea sizing */
+.chat-composer textarea {
+  max-height: 200px;
+  overflow-y: auto;
+  resize: none;
+}

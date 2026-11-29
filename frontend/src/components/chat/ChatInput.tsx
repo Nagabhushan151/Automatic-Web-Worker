@@ -1,3 +1,5 @@
+
+import { useEffect, useRef } from "react";
 import type { FormEvent, KeyboardEvent } from "react";
 
 type ChatInputProps = {
@@ -7,6 +9,17 @@ type ChatInputProps = {
 };
 
 function ChatInput({ value, onChange, onSubmit }: ChatInputProps) {
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    const textarea = textareaRef.current;
+
+    if (!textarea) return;
+
+    textarea.style.height = "auto";
+    textarea.style.height = `${Math.min(textarea.scrollHeight, 200)}px`;
+  }, [value]);
+
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     onSubmit();
@@ -22,6 +35,7 @@ function ChatInput({ value, onChange, onSubmit }: ChatInputProps) {
   return (
     <form className="chat-composer" onSubmit={handleSubmit}>
       <textarea
+        ref={textareaRef}
         value={value}
         onChange={(event) => onChange(event.target.value)}
         onKeyDown={handleKeyDown}

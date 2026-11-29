@@ -1,19 +1,69 @@
-// Main React application component. We will write this together.
-import { useState } from "react";
+
+import { useEffect, useState } from "react";
+import type { ChatSession } from "./types/chat";
+import { loadChats, saveChats } from "./services/chatStorage";
 import Sidebar from "./components/sidebar/Sidebar";
 import ChatPage from "./pages/ChatPage";
 
 function App() {
-  const [chatKey, setChatKey] = useState(0);
+  const [chats, setChats] = useState<ChatSession[]>(loadChats);
+  const [activeChatId, setActiveChatId] = useState<string | null>(null);
+
+  useEffect(() => {
+    saveChats(chats);
+  }, [chats]);
 
   function handleNewChat() {
-    setChatKey((previousKey) => previousKey + 1);
+    const newChat: ChatSession = {
+      id: crypto.randomUUID(),
+      title: "New conversation",
+      messages: [],
+    };
+
+    setChats((previousChats) => [newChat, ...previousChats]);
+    setActiveChatId(newChat.id);
   }
+
+  function handleSelectChat(chatId: string) {
+    setActiveChatId(chatId);
+  }
+
+  function handleDeleteChat(chatId: string) {
+    setChats((previousChats) =>
+      previousChats.filter((chat) => chat.id !== chatId)
+    );
+
+    if (activeChatId === chatId) {
+      setActiveChatId(null);
+    }
+  }
+
+  function handleUpdateChat(updatedChat: ChatSession) {
+    setChats((previousChats) =>
+      previousChats.map((chat) =>
+        chat.id === updatedChat.id ? updatedChat : chat
+      )
+    );
+  }
+
+  const activeChat =
+    chats.find((chat) => chat.id === activeChatId) ?? null;
 
   return (
     <div className="app">
-      <Sidebar onNewChat={handleNewChat} />
-      <ChatPage key={chatKey} />
+      <Sidebar
+        chats={chats}
+        activeChatId={activeChatId}
+        onNewChat={handleNewChat}
+        onSelectChat={handleSelectChat}
+        onDeleteChat={handleDeleteChat}
+      />
+
+      <ChatPage
+        key={activeChat?.id ?? "no-chat"}
+        chat={activeChat}
+        onUpdateChat={handleUpdateChat}
+      />
     </div>
   );
 }

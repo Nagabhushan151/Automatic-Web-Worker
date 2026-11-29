@@ -1,64 +1,78 @@
-// Main chat page. We will write this together.
+
 import { useEffect, useRef, useState } from "react";
+import type { ChatSession, ChatMessage } from "../types/chat";
 import ChatInput from "../components/chat/ChatInput";
 import MessageBubble from "../components/chat/MessageBubble";
 
-type Message = {
-  id: number;
-  role: "user" | "assistant";
-  content: string;
+type ChatPageProps = {
+  chat: ChatSession | null;
+  onUpdateChat: (chat: ChatSession) => void;
 };
 
-function ChatPage() {
-  const [messages, setMessages] = useState<Message[]>([]);
+function ChatPage({ chat, onUpdateChat }: ChatPageProps) {
   const [input, setInput] = useState("");
-
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({
       behavior: "smooth",
     });
-  }, [messages]);
-
-  const chatTitle =
-    messages.length > 0
-      ? messages.find((message) => message.role === "user")?.content.slice(0, 35) ||
-        "New conversation"
-      : "New conversation";
+  }, [chat?.messages]);
 
   function handleSendMessage() {
     const trimmedInput = input.trim();
 
-    if (!trimmedInput) return;
+    if (!trimmedInput || !chat) return;
 
-    const userMessage: Message = {
+    const userMessage: ChatMessage = {
       id: Date.now(),
       role: "user",
       content: trimmedInput,
     };
 
-    const assistantMessage: Message = {
+    const assistantMessage: ChatMessage = {
       id: Date.now() + 1,
       role: "assistant",
       content:
         "This is a temporary UI response. We will connect the local AI model later.",
     };
 
-    setMessages((previousMessages) => [
-      ...previousMessages,
+    const updatedMessages = [
+      ...chat.messages,
       userMessage,
       assistantMessage,
-    ]);
+    ];
 
+    const updatedChat: ChatSession = {
+      ...chat,
+      title:
+        chat.messages.length === 0
+          ? trimmedInput.slice(0, 35)
+          : chat.title,
+      messages: updatedMessages,
+    };
+
+    onUpdateChat(updatedChat);
     setInput("");
+  }
+
+  if (!chat) {
+    return (
+      <main className="chat-page">
+        <div className="chat-welcome">
+          <div className="chat-welcome-icon">✦</div>
+          <h1>Welcome to Automatic Worker</h1>
+          <p>Start a new conversation to chat with your local AI.</p>
+        </div>
+      </main>
+    );
   }
 
   return (
     <main className="chat-page">
       <header className="chat-header">
         <div>
-          <h2>{chatTitle}</h2>
+          <h2>{chat.title}</h2>
           <p>Local AI Assistant</p>
         </div>
 
@@ -72,7 +86,7 @@ function ChatPage() {
       </header>
 
       <section className="chat-content">
-        {messages.length === 0 ? (
+        {chat.messages.length === 0 ? (
           <div className="chat-welcome">
             <div className="chat-welcome-icon">✦</div>
             <h1>What can I help you with?</h1>
@@ -80,7 +94,7 @@ function ChatPage() {
           </div>
         ) : (
           <div className="message-list">
-            {messages.map((message) => (
+            {chat.messages.map((message) => (
               <MessageBubble
                 key={message.id}
                 role={message.role}
