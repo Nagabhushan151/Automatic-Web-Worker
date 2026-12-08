@@ -1,0 +1,11 @@
+# Python dependencies will be added as we implement backend features.
+
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+httpx
+sqlalchemy
+psycopg[binary]
+python-dotenv
+pytest
